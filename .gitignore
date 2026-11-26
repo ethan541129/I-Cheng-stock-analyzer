@@ -1,0 +1,9 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+/.streamlit/secrets.toml
+/favorites.json
+/scan_cache.db*

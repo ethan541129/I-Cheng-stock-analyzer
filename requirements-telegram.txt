@@ -1,0 +1,7 @@
+python-telegram-bot>=22.8,<23
+yfinance>=1.7,<2
+pandas>=2.2,<4
+numpy>=1.26,<3
+twstock>=1.5,<2
+matplotlib>=3.10,<4
+openai>=2,<3

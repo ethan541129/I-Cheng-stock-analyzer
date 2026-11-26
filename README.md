@@ -41,6 +41,7 @@ The short-term view covers the trend, possible entries, how to manage an existin
 - Pandas
 - NumPy
 - Plotly
+- Matplotlib
 - yfinance
 - twstock
 - SQLite
@@ -50,16 +51,18 @@ The short-term view covers the trend, possible entries, how to manage an existin
 ## Project structure
 
 ```text
-I-Cheng-stock-bot/
+I-Cheng-stock-analyzer/
 ├── streamlit_app.py
 ├── telegram_bot.py
+├── stock_analysis.py
 ├── requirements.txt
+├── requirements-telegram.txt
 └── README.md
 ```
 
-`streamlit_app.py` runs the web dashboard, and `telegram_bot.py` runs the Telegram bot. Both use similar technical scoring logic.
+`streamlit_app.py` runs the web dashboard, and `telegram_bot.py` runs the Telegram bot. The bot imports its analysis code from `stock_analysis.py`.
 
-## Run locally
+## Run the dashboard locally
 
 Install the dependencies.
 
@@ -72,6 +75,31 @@ Start the dashboard.
 ```bash
 streamlit run streamlit_app.py
 ```
+
+## Run the Telegram bot
+
+Install the bot dependencies with Python 3.12.
+
+```bash
+python -m pip install -r requirements-telegram.txt
+```
+
+Set `TELEGRAM_BOT_TOKEN` in the environment that runs the bot. On PowerShell 7, you can enter the BotFather token through a masked prompt.
+
+```powershell
+$env:TELEGRAM_BOT_TOKEN = Read-Host -MaskInput 'BotFather token'
+python telegram_bot.py
+```
+
+In Telegram, send `/start` to open the menu. Use `/check NVDA` for individual stock analysis, `/buy tw` or `/buy us` for market screening, and `/fav` for your watchlist.
+
+### Enable AI in Telegram
+
+1. Send `/whoami` in a private chat with your bot to see your numeric Telegram user ID.
+2. Set `OPENAI_API_KEY` and `TELEGRAM_AI_USER_IDS` in the bot's environment. For several authorized users, separate their IDs with commas. You can set `OPENAI_MODEL` to a Responses API model available to your OpenAI project. The default is `gpt-6-luna`.
+3. Restart the bot and send `/ai NVDA` or use the **AI analysis** button on a stock report. AI requests are restricted to authorized accounts in private chats.
+
+Keep credentials in your shell environment or your host's secret manager. The bot creates its scan cache and watchlist locally.
 
 ## Deploy on Streamlit Community Cloud
 
