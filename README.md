@@ -1,38 +1,38 @@
 # I-Cheng Stock Bot
 
-I-Cheng Stock Bot is a Python project for analyzing Taiwan and U.S. stocks. I started it as a Telegram bot and later built a Streamlit dashboard for interactive charts and market scans.
+I started this project as a Telegram bot for checking Taiwan and U.S. stocks. Later I added a Streamlit dashboard with interactive charts and market scans. Both are written in Python.
 
 ## What you can do
 
 ### Taiwan stocks
 
-- Look up a stock and view its candlestick chart with 5-, 20-, and 60-period moving averages.
+- Look up a stock to see its candlestick chart and 5-, 20-, and 60-period moving averages.
 - Check RSI, KD, MACD, ATR, and Bollinger Bands alongside a technical score from -5 to +5.
-- Read entry and holding guidance, with reference prices for stops and targets.
-- Scan the Taiwan market in two stages to find strong stocks and bullish pullbacks. Market breadth shows the share of stocks trading above their 20-day moving averages.
+- See what the analysis suggests for a new entry or an existing position, along with reference prices for stops and targets.
+- Run a two-stage scan for strong stocks and bullish pullbacks. Market breadth is the share of stocks trading above their 20-day moving averages.
 
 ### U.S. stocks
 
-- Look up tickers such as AAPL, NVDA, MU, and TSLA using the same technical scoring rules.
-- Follow major U.S. indexes through SPY, QQQ, DIA, and IWM.
-- Scan a selected group of actively traded U.S. stocks for strength.
+- Check AAPL, NVDA, MU, TSLA, or another U.S. ticker. The same scoring rules apply to both markets.
+- Track major U.S. indexes through SPY, QQQ, DIA, and IWM.
+- Look for strong stocks within a selected group of actively traded U.S. names.
 
 ### Dashboard and watchlist
 
 - Keep Taiwan and U.S. stocks in one watchlist.
-- Choose how much price history to show on the dashboard.
+- Set how much price history the dashboard chart shows.
 
 ## How the technical score works
 
-The score ranges from -5 to +5. It combines the moving-average trend, RSI momentum, KD crossovers, MACD direction, trading volume, and the price's position relative to the Bollinger Bands.
+The score runs from -5 to +5. It takes into account moving-average trends, RSI momentum, KD crossovers, MACD direction, trading volume, and where the price sits relative to the Bollinger Bands.
 
-The dashboard uses the score to describe the setup as bullish, neutral, weak, or bearish and flag when a pullback may offer a better entry.
+The dashboard uses the score to label the setup bullish, neutral, weak, or bearish. It also flags pullbacks that may offer a better entry.
 
 ## Optional AI analysis
 
-Unlock AI access with the password, then select **Generate AI analysis**. The dashboard calls the OpenAI API on request to keep API usage down.
+Enter the password and select **Generate AI analysis**. The dashboard calls the OpenAI API only when you ask for a report, which keeps API usage down.
 
-The short-term view covers the trend, possible entries, how to manage an existing position, and support and risk levels. The longer-term view looks at the trend and any available company fundamentals. The summary gives an overall bullish, neutral, or bearish view.
+The report starts with the short-term trend. It covers possible entries, how to handle an open position, and where to watch for support and risk. It then looks at the longer-term trend and any available company fundamentals. The summary gives an overall bullish, neutral, or bearish outlook.
 
 ## Technologies
 
@@ -64,13 +64,13 @@ I-Cheng-stock-analyzer/
 
 ## Run the dashboard locally
 
-Install the dependencies.
+Install the dashboard dependencies.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Start the dashboard.
+Run Streamlit.
 
 ```bash
 streamlit run streamlit_app.py
@@ -84,22 +84,22 @@ Install the bot dependencies with Python 3.12.
 python -m pip install -r requirements-telegram.txt
 ```
 
-Set `TELEGRAM_BOT_TOKEN` in the environment that runs the bot. On PowerShell 7, you can enter the BotFather token through a masked prompt.
+Set `TELEGRAM_BOT_TOKEN` in the environment where the bot will run. The PowerShell 7 command below hides the BotFather token as you enter it.
 
 ```powershell
 $env:TELEGRAM_BOT_TOKEN = Read-Host -MaskInput 'BotFather token'
 python telegram_bot.py
 ```
 
-In Telegram, send `/start` to open the menu. Use `/check NVDA` for individual stock analysis, `/buy tw` or `/buy us` for market screening, and `/fav` for your watchlist.
+Send `/start` in Telegram to open the menu. Try `/check NVDA` for a stock report, `/buy tw` or `/buy us` to scan a market, and `/fav` to see your watchlist.
 
 ### Enable AI in Telegram
 
-1. Send `/whoami` in a private chat with your bot to see your numeric Telegram user ID.
-2. Set `OPENAI_API_KEY` and `TELEGRAM_AI_USER_IDS` in the bot's environment. For several authorized users, separate their IDs with commas. You can set `OPENAI_MODEL` to a Responses API model available to your OpenAI project. The default is `gpt-6-luna`.
-3. Restart the bot and send `/ai NVDA` or use the **AI analysis** button on a stock report. AI requests are restricted to authorized accounts in private chats.
+1. Open a private chat with the bot and send `/whoami` to get your numeric Telegram user ID.
+2. Set `OPENAI_API_KEY` and `TELEGRAM_AI_USER_IDS` in the bot's environment. Separate user IDs with commas if you're granting access to more than one account. To pick a different model, set `OPENAI_MODEL` to a Responses API model your OpenAI project can use. The default is `gpt-6-luna`.
+3. Restart the bot, then send `/ai NVDA` or press **AI analysis** on a stock report. Only authorized accounts can request AI analysis, and they need to do it in a private chat with the bot.
 
-Keep credentials in your shell environment or your host's secret manager. The bot creates its scan cache and watchlist locally.
+Store credentials in your shell environment or your host's secret manager. The bot saves its scan cache and watchlist locally.
 
 ## Deploy on Streamlit Community Cloud
 
@@ -108,7 +108,7 @@ Keep credentials in your shell environment or your host's secret manager. The bo
 3. Set the main file path to `streamlit_app.py`.
 4. Deploy the app.
 
-Keep API keys and passwords in Streamlit Secrets. Use these entries to configure AI access.
+To enable AI on the dashboard, add these settings to Streamlit Secrets, where you can store the API key and password.
 
 ```toml
 OPENAI_API_KEY = "your-api-key"
@@ -118,12 +118,12 @@ OPENAI_MODEL = "gpt-6-luna"
 
 ## Why I built this
 
-I wanted to practice building a tool around real market data. Writing the scoring rules in Python gave me a way to turn technical indicators into something I could read at a glance. Building both the dashboard and the Telegram bot gave me practice designing charts and deciding what information fits in a chat.
+I wanted to build something with real market data. I wrote the scoring rules in Python to turn several technical indicators into one score I could read at a glance. Building the dashboard and the bot made me think about which details belong on a chart and which fit in a Telegram message.
 
-I also learned how to cache market scans, add an AI feature with password protection, and deploy a working app.
+Along the way, I learned to cache market scans, set up password access for AI analysis, and deploy the app.
 
 ## Notes
 
-- Yahoo Finance may return delayed data or have gaps for some tickers.
-- The first Taiwan market scan may take longer than later scans.
+- Yahoo Finance data can be delayed, and some tickers may have gaps.
+- The first Taiwan market scan can take longer than subsequent scans.
 - This project is for education, research, and portfolio demonstrations only. It does not provide financial advice.
